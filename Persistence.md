@@ -98,4 +98,35 @@ Cons:
 - Not possible to ever introduce inferencing.
 - APIs could not be easily built directly on a triple store 
 
-rdflib.js probably provides the closest RDF API to meet all the requirements. It supports all the content types (except the ability to write JSON-LD, but that's easily added), and has the in-memory basic graph query capability that makes getting information from RDF resources easier. This Node module is still being actively developed and is being lead by TBL himself.  Plus clients can still get JSON-LD and use sift.js to query that if they want. Its much harder to add SPARQL to a non-RDF or pseudo-RDF store to get both options. Its a bit bulky for browser-based clients. That could be a problem.
+# Implementation Strategy
+
+Let's look at possible implementation strategies for the RDF and JSON approaches.
+
+## RDF Focus
+
+There are a number of Node modules that support RDF capabilities. 
+
+[jsonld.js](https://github.com/digitalbazaar/jsonld.js)
+
+- provides the ability to read and write JSON-LD resources
+- supports expansion and compaction of JSON-LD as defined in the [JSON-LD Specification](http://json-ld.org/spec/latest/)
+- is relatively small and can be used in browser-based apps
+- may be preferred in client-side or browser-based apps because its JSON
+- supports extensible parsers, but only provides support for n-quad parsing out of the box
+
+[n3.js](https://github.com/RubenVerborgh/N3.js/)
+
+- Provides a fast, simple and easy to use parser and serializer for  Turtle, TriG, N-Triples and N-Quads
+- Doesn't support any in-memory graph query
+- Doesn't support RDF/XML
+
+[rdflib.js](https://github.com/linkeddata/rdflib.js/)
+
+- probably provides the closest RDF API to meet all the requirements
+- preferred by server side apps that wish to directly leverage RDF semantic capabilities
+- supports all the content types (except the ability to write JSON-LD, but that's easily added)
+- has the in-memory basic graph query capability that makes getting information from RDF resources easier
+- is still being actively developed and lead by Tim Berners-Lee
+- clients can still get JSON-LD and use sift.js to query that if they want. Its much harder to add SPARQL to a non-RDF or pseudo-RDF store to get both options
+- already includes jsonld.js for parsing JSON-LD.
+- its a bit bulky for browser-based clients
