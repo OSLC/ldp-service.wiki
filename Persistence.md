@@ -130,3 +130,22 @@ There are a number of Node modules that support RDF capabilities.
 - clients can still get JSON-LD and use sift.js to query that if they want. Its much harder to add SPARQL to a non-RDF or pseudo-RDF store to get both options
 - already includes jsonld.js for parsing JSON-LD.
 - its a bit bulky for browser-based clients
+
+So rdflib.js looks like the best starting point for the RDF focus approach, based on the number of supported content types/parsers, and the ability to do in-memory basic graph queries. This reduces the gap between queries made on RDF triple stores using SPARQL, and in-memory queries on the HTTP parsed entity response bodies. Both use similar technology and RDF semantics.
+
+To use rdflib.js for OSLC and LDP the following tasks may need to be addressed:
+
+1. Migrate jsonld.js to rdflib.js internal representation so that jsonld.js can be used to directly parse and serialize JSON-LD without going through an in-memory data transformation of all the triples.
+1. Alternatively implement the rdflib IndexedFormula to jsonld data set transform to support a JSON-LD serializer.
+1. Explore using rdflib.js in a browser application to ensure there are no show stoppers.
+1. Push my change to rdflib.js to the main development branch that provides proper parsing of XMLLiterals.
+1. Migrate ldp-service to use and RDF triple store that supports a SPARQL endpoint for persistence, not MongoDB
+
+## JSON Focus
+
+This is perhaps a less expensive, but less capable approach since there's no support for SPARQL queries. ldp-service could continue using MongoDB for persistence, but there would be some work to support more of the OSLC and LDP requirements.
+
+1. Create jsonld.js parsers for Turtle, N3 and RDF/XML. 
+1. For Turtle and N3, use n3.js to parse the source and then convert the n3 internal representation to jsonld.js internal triple data format.
+1. For RDF/XML, fork the RDF/XML parser from rdflib.js and update it to create the jsonld.js internal triple data format.
+1. Change the stored data format in MongoDB for LDP resources to JSON-LD instead of n3 triples. This reduces the data conversions for JSON-LD (the most common content type) and allow MongoDB query to be more easily used to query the database directly. sift.js would be used to do similar queries on in-memory JSON objects.
