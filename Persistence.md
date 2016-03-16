@@ -1,15 +1,15 @@
 # Current Persistence Approach
 
-ldp-service currently stores triples in the MongoDB database using the native n3.js format. It uses jsonld.js to parse the JSON-LD, then converts its internal representation into n3 triples.  This was done to utilize n3.js’s parsers.
+ldp-service currently stores triples in the MongoDB database using the native n3.js format. It uses jsonld.js to parse the JSON-LD, then converts its internal representation into n3 triples.  This was done to utilize n3.js’s parsers. Sam and Steve’s approach was motivated by [Experimenting with MongoDB as an RDF Store](http://www.dotnetrdf.org/blogitem.asp?blogID=35) by Rob Vesse. MongoDB represented a simple, attractive and accessible DBMS solution, and Rob's approach to supporting RDF in MongoDB seemed workable for a simple LDP implementation. 
+
+Some details on the current implementation:
 
 - The ldp-service MongoDB database is a single MongoDB collection of resources.
 - Since there is only one MongoDB collection, the all references are within that same collection, so there is never any need for a join.
-- Each resource is a separate readable and writable item in the MOngoDB collection.
+- Each resource is a separate readable and writable item in the MongoDB collection.
 - Each LDPC is also a a separate entry in the MongoDB collection, it is not a separate MongoDB collection
-- Child elements (LDPRs and nested LDPCs) have a JavaScript containedBy property to point to their parent
+- Child elements (LDPRs and nested LDPCs) have a JavaScript containedBy property to link to their parent LDPC
 - Each element (LDPR and LDPC) has a small set of JavaScript properties and an array of triples that are the n3.js internal parsed representation of the RDF resource.
-
-ldp-service stores the n3 triples, not the corresponding JSON-LD objects. Sam and Steve’s approach was motivated by [Experimenting with MongoDB as an RDF Store](http://www.dotnetrdf.org/blogitem.asp?blogID=35) by Rob Vesse.
 
 # The motivation to change
 
@@ -22,24 +22,32 @@ Although this persistence strategy works fine, there are some reasons to look fo
 
 If we wanted to stick with this same architecture, but address some of these issues, we could consider changing the resource stored data format. Some possibilities might be:
 
-- Stay with current n3 data format: doesn't address the issues, but that's still an option
-- Use the jsonld.js data format: this would eliminate the transformation from n3.js format to/from jsonld.js format, but would introduce the need to address the missing jsonld.js parsers.
-- Use the rdflib.js KB format: adds in memory basic graph query and provides RDF/XML parser, but still doesn't support simple MongoDB queries directly on the database. And rdflib.js use of jsonld.js for handling JSON-LD still results in an internal conversion and currently only supports reading, not writing JSON-LD.
-- Use JSON-LD source format: this can be parsed by JSON directly, is supported by jsonld.js, and would provide more convenient MongoDB queries. But it doesn't support the other required content types including RDF/XML and Turtle. 
+1 Stay with current n3 data format: doesn't address the issues, but that's still an option
+1 Use the jsonld.js data format: this would eliminate the transformation from n3.js format to/from jsonld.js format, but would introduce the need to address the missing jsonld.js parsers (only supports n-quads).
+1 Use the rdflib.js IndexedFormula format: adds in memory basic graph query and provides RDF/XML parser, but still doesn't support simple MongoDB queries directly on the database. And rdflib.js use of jsonld.js for handling JSON-LD still results in an internal conversion and currently only supports reading, not writing JSON-LD.
+1 Use JSON-LD source format: this can be parsed by JSON directly, is supported by jsonld.js, and would provide more convenient MongoDB queries. But it doesn't support the other required content types including RDF/XML and Turtle. 
 
 # Requirements
 
-The format changes above are all based on continuing to use MongoDB for persistence and only differ in the format of the JSON object that is used to represent the LDPR. Since none of these is entirely satisfactory, we may wish to look for additional alternatives. In order to do so, we should start with a list of the requirements for the OSLC/LDP persistent store.
+The format changes above are all based on continuing to use MongoDB for persistence and only differ in the format of the JSON object that is used to represent the LDPR in the database. Since none of these is entirely satisfactory, we may wish to look for additional alternatives. In order to do so, we should start with a list of the requirements for the OSLC/LDP persistent store.
 
-1. Be able to do CRUD operations on at least Linked Data resources
+1. Be able to do CRUD operations on at least Linked Data resources, but also non-RDF resources
 1. Support (hopefully standard) query on Linked Data resources
 1. Support read and write of Turtle, JSON-LD, RDF/XML and optionally n3 content types
-1. Be able to deploy everything in Bluemix
-1. Have sufficient performance and scalability that at least simple integration apps can be quickly and easily created.
-1. Be sufficiently standard or common that swapping out a different persistence technology for production purposes would not be too difficult.
+1. Be able to deploy apps using ldp-service in Bluemix
+1. Have sufficient performance and scalability that at least simple integration apps can be quickly and easily created
+1. Be sufficiently standard or common that swapping out a different persistence technology for production purposes would not be too difficult
 1. Be useful for client and server side application components
 
-Possibly the first question is what should the query interface be? If we consider the RDF vs JSON focus, then we're probably talking about SPARQL vs. MongoDB/sift.js. There may be other choices based on different NoSQL options, but the arguments are probably pretty similar. 
+Possibly the key question is what should the query interface be? There are two broad choices depending on what we want to do with the parsed results:
+
+1 **RDF Focus**: In-memory and persistent formats leverage RDF semantics and SPARQL query consistent with OSLC and LDP
+best choice if you want to do SPARQL-like in-memory BGS queries on the RDF
+        ideal implementation strategy: migrate jsonld.js to rdflib.js internal triple representation and use it add JSON-LD capabilities to rdflib.js
+    JSON Focus: create parsers for jsonld.js for RDF/XML, Turtle and N-triples. n3 can do Turtle, rdflib.js has an RDF/XML parser
+        best choice if you want to do sift.js in-memory queries on JSON
+        ideal implementation strategy: use n3 to parse and convert to jsonld.js internal format, extract the RDF/XML parser from rdflib.js and convert to use jsonld.js internal format
+If we consider the RDF vs JSON focus, then we're probably talking about SPARQL vs. MongoDB/sift.js. There may be other choices based on different NoSQL options, but the arguments are probably pretty similar. 
 
 Some observations on each of the requirements above:
 
