@@ -10,3 +10,16 @@ These requirements are for the initial implementation of OSLC4JS, including oslc
 1. The ability to store and retrieve graphs of triples.
 1. Can be deployed on Bluemix and possibly other Cloud platforms for flexible deployment targets
 1. Can be accessed with rdflib.js, the preferred API for dealing with RDF in OSLC4JS applications
+
+## Choosing a Database
+
+There are a number of RDF database possibilities to choose from, each explored briefly in the following sections.
+
+### [rdfstore-js](https://github.com/antoniogarrote/rdfstore-js)
+
+From the README:
+> rdfstore-js is a pure Javascript implementation of a RDF graph store with support for the SPARQL query and data manipulation language. 
+
+> The library is going right now through a major rewrite. Versions > 0.9.X must be considered development versions until version 1.0.0 is finished. Many features present in versions 0.8.X have been removed. Some of them, will be added in the next versions, other like the MongoDB backend will be discarded.
+
+
