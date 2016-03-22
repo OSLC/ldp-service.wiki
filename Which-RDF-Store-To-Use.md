@@ -38,4 +38,25 @@ TinkerPop is a graph abstraction layer over different graph databases and differ
 - [Stardog](http://stardog.com/) - RDF graph database with OLTP and OLAP support.
 - [gremlin-javascript](https://github.com/jbmusso/gremlin-javascript) Javascript graph database client for TinkerPop3 Gremlin Server
 
+### [IBM Graph Data Store](https://developer.ibm.com/opentech/2015/07/17/ibm-bluemix-graph-data-store/)
 
+A Bluemix service for a Graph Data Store built on Apache TinkerPop 3 and including the Gremlin graph-specific query language.
+
+- persistent property graph data store
+- Graph Data Store is in the [Bluemix Labs Catalog](https://console.ng.bluemix.net/catalog/labs/)
+    - Click the Service Credentials link. What you see next is a block of JSON that includes three important items: the URL to your specific graph store, and the basic authentication user id and password.
+- agnostic about the particular graph store that is used
+- adhere to the published REST interface, and we can build and interact with the graph in any programming language
+- Graph Data Store is built with latest Apache TinkerPop 3
+- Includes Gremlin, the powerful, graph-specific query language, and the Gremlin Server
+- use an “unbounded” service so that we can access the graph via REST from a program running outside the Bluemix
+
+### [GraphDB](http://ontotext.com/products/graphdb/)
+
+GraphDB is an ontotext semantic graph database supporting RDF and SPARQL. Uses RDFS and OWL for the schema language. Supports inferencing. Offers 5 editions: Standard, Enterprise, Database-as-a-Service on S4, Cloud on AWS and [Free](http://ontotext.com/products/graphdb/editions/#lite_edition).
+
+### Something Else?
+
+4store, 5store, Virtuoso, etc.
+
+6. 4store, 5store, Virtuoso, something else?
