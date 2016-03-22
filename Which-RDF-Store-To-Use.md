@@ -24,4 +24,18 @@ From the README:
 
 Looks interesting and supports the minimal requirements. But it hasn't had any updates in 7 months, despite the reference to an ongoing major rewrite. A quick attempt at getting a sample to work failed, possible wiht dependency issues for the devDependencies. Moving on...
 
+### MongoDB
+
+[[Persistence]] already discusses using MongoDB to store and query RDF data and concludes this is not a good choice. The biggest issue is that there is no practical query language supported. MongoDB query could be used, but it isn't practical if the data is stored as RDF triples, or expanded JSON-LD. It's possible, but not practical since the data is not in a sufficiently useful or friendly JSON form.
+
+### [TinkdePop/Gremlin](https://tinkerpop.apache.org/)
+
+Apache TinkerPop is an open source [Graph Computing Framework](https://github.com/tinkerpop/blueprints/wiki/Property-Graph-Model) representing a large collection of capabilities and technologies with thrid-party contributed graph libraries and systems.
+
+TinkerPop is a graph abstraction layer over different graph databases and different graph processors, so there are many Graph instances you can choose from to instantiate in the console.
+
+- [Blazegraph](https://github.com/blazegraph/tinkerpop3) - RDF graph database with OLTP support. Uses [RDF*](https://wiki.blazegraph.com/wiki/index.php/Reification_Done_Right) to reify RDF statements and store them in property graphs using TinkerPop3.
+- [Stardog](http://stardog.com/) - RDF graph database with OLTP and OLAP support.
+- [gremlin-javascript](https://github.com/jbmusso/gremlin-javascript) Javascript graph database client for TinkerPop3 Gremlin Server
+
 
