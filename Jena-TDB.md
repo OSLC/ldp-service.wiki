@@ -107,7 +107,7 @@ I found this information when looking at one of the 's-' code. There is a method
       Cache-Control:       must-revalidate,no-cache,no-store
       Pragma:              no-cache`
       Content-Type:        application/sparql-results+json; charset=utf-8
-  `Transfer-Encoding:   chunked`
+    Transfer-Encoding:   chunked
 
 Fuseki also supports Content-Type=application/sparql-query
 
