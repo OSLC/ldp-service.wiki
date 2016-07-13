@@ -85,14 +85,14 @@ Pros:
 
 - powerful basic graph query capability for in memory queries along with SPARQL for database queries
 - useful if app interaction is mostly through SPARQL queries, result sets, or constructed graphs.
-- rdflib.js has most capabilities and has recently been getting updates/contribution
+- rdflib.js has most of the required capabilities and has recently been getting updates/contribution
 - already parses RDF/XML, Turtle, and JSON-LD
-- its possible to support inferencing using a suitable triple store
+- its possible to support inferencing using a suitable triple store such as Jena TDB.
 
 Cons:
 
 - large and may not be a browser-friendly technology for local client development
-- RDF BGS queries are cumbersome and unfamiliar to many developers
+- RDF BGS queries are cumbersome and unfamiliar to many developers, but are not that difficult
 - Currently rdflib.js can’t serialize JSON-LD
 - No support for processing JSON-LD other than parsing into a KB
 - May not be the simplest fit for OSLC/LDP/HTTP document centered APIs
@@ -155,8 +155,8 @@ To use rdflib.js for OSLC and LDP the following tasks may need to be addressed:
 1. Migrate jsonld.js to rdflib.js internal representation so that jsonld.js can be used to directly parse and serialize JSON-LD without going through an extra in-memory data transformation of all the triples.
 1. Alternatively (but not ideal) implement the rdflib IndexedFormula to jsonld data set transform to support a JSON-LD serializer.
 1. Explore using rdflib.js in a browser application to ensure there are no show stoppers.
-1. Push my change to rdflib.js to the main development branch that provides proper parsing of XMLLiterals.
-1. Migrate ldp-service to use and RDF triple store that supports a SPARQL endpoint for persistence, not MongoDB
+1. Push my change to rdflib.js to the main development branch that provides proper handling of XMLLiterals.
+1. Migrate ldp-service to use an RDF triple store that supports a SPARQL endpoint for persistence, not MongoDB
 
 ## JSON Focus
 
@@ -175,7 +175,8 @@ The evidence above would seem to clearly lead to the conclusion that an RDF pers
 1. rdflib.js supports most of the content types required by OSLC and LDP, only some additional work for an JSON-LD serializer is required.
 1. An RDF KB can be used to support document centered, or fine-grained queries.
 1. RDF and SPARQL are standards supported by a number of storage implementations (including popular property graph databases) with good APIs in most languages.
+1. Using RDF and SPARQL standards will facilitate integration between applications, and provide semantically rich queries on fine-grained resources.
 
 The risk with taking this approach is that RDF triple stores and the SPARQL query language have some issues and barriers to adoption that have possibly lead to other, more document centered or property graph centered NoSQL solutions. These more fashionable and popular approaches may limit the relevance of OSLC for future integration initiatives. But these other approaches are non-standard, and may suffer from some of the same QoS, scalability and usability concerns as well as create dependencies on rapidly changing, non-standard solutions. These may create greater integration risks then the performance and usability issues of RDF and SPARQL. See [How RDF Databases Differ from Other NoSQL Solutions](http://blog.datagraph.org/2010/04/rdf-nosql-diff). This is a bit dated, but provides some interesting insight.
 
-In any case, OSLC and LDP are built on RDF, and any effort to support RDF resources in a non-RDF database would seem to add unnecessary risk and potential compatibility issues. And an OSLC or LDP client should have no idea how a server persists its resources, this should be private, hidden, and substitutable.
+In any case, OSLC and LDP are built on RDF, and any effort to support RDF resources in a non-RDF database would seem to add unnecessary risk and potential compatibility issues. And an OSLC or LDP client should have no idea how a server persists its resources, this should be private, hidden, and substitutable, focusing on delivering the required QoS and not on technologies.
