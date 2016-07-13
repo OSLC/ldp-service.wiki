@@ -19,7 +19,7 @@ Here's some notes on experimenting with Fuseki2, installation, startup, and usin
 
 ## Start the server
 
-./fuseki-server --update --loc=../mrm /mrm &
+    ./fuseki-server --update --loc=../mrm /mrm &
 
 Starts the server on  the /mrm DatasetPathName using the default port (3030) allowing SPARQL update
 
@@ -38,7 +38,7 @@ Provides these endpoints or dataset URIs:
 
 Command line interface (CLI):
 
-bin/soh VERB datasetURI graphName [file]
+    bin/soh VERB datasetURI graphName [file]
 * VERB: post, get, head, put, delete
 * databaseURI is http://localhost:3030/mrm (without data, query, or update)
 * graphName is the URI of the graph or the word default for the default graph
@@ -48,48 +48,48 @@ Implements the SPARQL 1.1 Graph Store HTTP Protocol
 
 ## Create a resource (or graph)
 
-`bin/soh post http://localhost:3030/mrm  http://example/spc /Users/jamsden/Developer/oslc/spc.ttl`
+    bin/soh post http://localhost:3030/mrm  http://example/spc /Users/jamsden/Developer/oslc/spc.ttl
 
-`bin/soh post http://localhost:3030/mrm  http://example/spc /Users/jamsden/Developer/oslc/spc.ttl`
+    bin/soh post http://localhost:3030/mrm  http://example/spc /Users/jamsden/Developer/oslc/spc.ttl
 
-`POST http://localhost:3030/mrm/update?graph=http://example/spc`
-`Content-Type=text/turtle`
+    POST http://localhost:3030/mrm/update?graph=http://example/spc
+    Content-Type=text/turtle
 
 ## Read
 
-`bin/soh get http://localhost:3030/mrm  http://example/spc `
+    bin/soh get http://localhost:3030/mrm  http://example/spc
 
-`GET http://localhost:3030/mrm/data?graph=http://example/spc`
-`Accept=application/ld+json, text/turtle, application/rdf+xml`
+    GET http://localhost:3030/mrm/data?graph=http://example/spc
+    Accept=application/ld+json, text/turtle, application/rdf+xml
 
 ## Update
 
-`bin/soh put http://localhost:3030/mrm  http://example/spc /Users/jamsden/Developer/oslc/spc.ttl`
+    bin/soh put http://localhost:3030/mrm  http://example/spc /Users/jamsden/Developer/oslc/spc.ttl
 
-`PUT http://localhost:3030/mrm/update?graph=http://example/spc`
-`Content-Type=text/turtle`
+    PUT http://localhost:3030/mrm/update?graph=http://example/spc
+    Content-Type=text/turtle
 
 Or use SPARQL update:
-`s-update --service=endpointURL 'update string'`
-`s-update --service=endpointURL --update=updateFile.ru`
+    s-update --service=endpointURL 'update string'
+    s-update --service=endpointURL --update=updateFile.ru
 
 ## Delete
 
-`bin/soh delete http://localhost:3030/mrm  http://example/spc `
+    bin/soh delete http://localhost:3030/mrm  http://example/spc 
 
-`DELETE http://localhost:3030/mrm/update?graph=http://example/spc`
+    DELETE http://localhost:3030/mrm/update?graph=http://example/spc
 
 ## Query
 
-`s-query --service=endpointURL 'query string'`
+    s-query --service=endpointURL 'query string'
 
-`bin/s-query --service=http://localhost:3030/mrm 'SELECT DISTINCT ?g WHERE {GRAPH ?g {?s ?p ?o }}'`
-`bin/s-query --service=http://localhost:3030/mrm 'SELECT DISTINCT ?s ?p ?o WHERE {GRAPH ?g {?s ?p ?o }}'`
+    bin/s-query --service=http://localhost:3030/mrm 'SELECT DISTINCT ?g WHERE {GRAPH ?g {?s ?p ?o }}'
+    bin/s-query --service=http://localhost:3030/mrm 'SELECT DISTINCT ?s ?p ?o WHERE {GRAPH ?g {?s ?p ?o }}'
 
 Query Using POST Request, you can insert one of the following into the entity request body:
 
-`query=SELECT+%2A+%7B%3Fs+%3Fp+%3Fo%7D`
-`query=SELECT * {?s ?p ?o}`
+   query=SELECT+%2A+%7B%3Fs+%3Fp+%3Fo%7D
+    query=SELECT * {?s ?p ?o}
 
 The Header needs to be customized to have Content-Type = application/x-www-form-urlencoded. The URL would be http://localhost:3030/mrm/query
 
@@ -111,10 +111,10 @@ I found this information when looking at one of the 's-' code. There is a method
 
 Fuseki also supports Content-Type=application/sparql-query
 
-`POST http://localhost:3030/mrm/query
-Content-Type=application/sparql-query
-SELECT * 
-WHERE {GRAPH 
-  {?s ?p ?o}
-}`
+    POST http://localhost:3030/mrm/query
+    Content-Type=application/sparql-query
+    SELECT * 
+    WHERE {GRAPH 
+      {?s ?p ?o}
+    }
 
