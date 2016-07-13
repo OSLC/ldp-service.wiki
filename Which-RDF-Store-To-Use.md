@@ -51,6 +51,8 @@ A Bluemix service for a Graph Data Store built on Apache TinkerPop 3 and includi
 - Includes Gremlin, the powerful, graph-specific query language, and the Gremlin Server
 - use an “unbounded” service so that we can access the graph via REST from a program running outside the Bluemix
 
+This would be a good option, but would require the servers to implement the OSLC query service in order to provide a standard query mechanism. A Gremlin endpoint could be provided too for additional, repository-specific queries, and there may be ways to translate SPARQL to Gremlin to provide a standard SPARQL query capability. For specific server implementations that have high QoS, scalability and performance needs, this could be a good option. However, it may be unnecessary for an OSLC4JS ldp-service implementation. 
+
 ### [GraphDB](http://ontotext.com/products/graphdb/)
 
 GraphDB is an ontotext semantic graph database supporting RDF and SPARQL. Uses RDFS and OWL for the schema language. Supports inferencing. Offers 5 editions: Standard, Enterprise, Database-as-a-Service on S4, Cloud on AWS and [Free](http://ontotext.com/products/graphdb/editions/#lite_edition).
