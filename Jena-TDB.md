@@ -95,26 +95,26 @@ The Header needs to be customized to have Content-Type = application/x-www-form-
 
 I found this information when looking at one of the 's-' code. There is a method called cmd_sparql_query (line 497) that shows all types of options when calling s-query. There is an option called --post that forces the request to be a POST rather than a GET like usual. I implemented the POST and the header output was as follows:
 
-SPARQL http://localhost:3030/ds/query
-POST http://localhost:3030/ds/query
-  User-Agent:          SOH/Fuseki 1.0.0
-  Accept:              application/sparql-results+json , application/sparql-results+xml;q=0.9 , text/turtle;charset=utf-8 , application/n-triples;q=0.9 , application/rdf+xml;q=0.8 , application/ld+json;q=0.5 , */*;q=0.1
-  Content-Type:        application/x-www-form-urlencoded
-  Content-Length:      37
-200 OK
-  Date:                Fri, 27 May 2016 20:16:49 GMT
-  Fuseki-Request-Id:   10
-  Cache-Control:       must-revalidate,no-cache,no-store
-  Pragma:              no-cache
-  Content-Type:        application/sparql-results+json; charset=utf-8
-  Transfer-Encoding:   chunked
+`SPARQL http://localhost:3030/ds/query`
+`POST http://localhost:3030/ds/query`
+  `User-Agent:          SOH/Fuseki 1.0.0`
+  `Accept:              application/sparql-results+json , application/sparql-results+xml;q=0.9 , text/turtle;charset=utf-8 , application/n-triples;q=0.9 , application/rdf+xml;q=0.8 , application/ld+json;q=0.5 , */*;q=0.1`
+  `Content-Type:        application/x-www-form-urlencoded`
+  `Content-Length:      37`
+`200 OK`
+  `Date:                Fri, 27 May 2016 20:16:49 GMT`
+  `Fuseki-Request-Id:   10`
+  `Cache-Control:       must-revalidate,no-cache,no-store`
+  `Pragma:              no-cache`
+  `Content-Type:        application/sparql-results+json; charset=utf-8`
+  `Transfer-Encoding:   chunked`
 
-Fuseki also seems to support Content-Type=application/sparql-query
+Fuseki also supports Content-Type=application/sparql-query
 
-POST http://localhost:3030/mrm/query
-Content-Type=application/sparql-query
-SELECT * 
-WHERE {GRAPH 
-  {?s ?p ?o}
-}
+`POST http://localhost:3030/mrm/query`
+`Content-Type=application/sparql-query`
+`SELECT * `
+`WHERE {GRAPH `
+  `{?s ?p ?o}`
+`}`
 
