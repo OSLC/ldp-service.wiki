@@ -55,8 +55,12 @@ A Bluemix service for a Graph Data Store built on Apache TinkerPop 3 and includi
 
 GraphDB is an ontotext semantic graph database supporting RDF and SPARQL. Uses RDFS and OWL for the schema language. Supports inferencing. Offers 5 editions: Standard, Enterprise, Database-as-a-Service on S4, Cloud on AWS and [Free](http://ontotext.com/products/graphdb/editions/#lite_edition).
 
-### Something Else?
+### Something Else? 4store, 5store, Virtuoso
 
-4store, 5store, Virtuoso, etc.
+4store, 5store, Virtuoso, etc. would be possible candidates. [4store's](http://4store.org/) Web site is no longer up since the company has changed hands and the site was not funded. There is a wayback machine download of the web site in the [4store git rpository](https://github.com/garlik/4store), so at least the documentation is not lost and can be reconstructed. In any case, 4store is no longer in active development, and 5store, which replaced it, is no longer available. Too bad, this was a nice triple-store.
 
-6. 4store, 5store, Virtuoso, something else?
+Virtuoso is a commercial product and that's hard to use in IBM and/or open-source projects.
+
+### [[Jena TDB]]
+
+Jena TDB is already used for LQE and is the basis of TopQuadrant's persistence strategy. IBM has experienced some scalability and performance issues with large triple counts. However Jena TDB address all of the requirements for OSLC4JS and makes a good, cost effective choice. 
