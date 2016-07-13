@@ -42,6 +42,7 @@ The format changes above are all based on continuing to use MongoDB for persiste
 1. Be useful for client and server side application components, i.e., can be accessed from, or resource representations can be easily used in browser-based applications.
 
 There are possibly two key questions:
+
 1. Should the persistence strategy be document/resource centered, or should it be data element centered?
 1. What should the query interface be? 
 
