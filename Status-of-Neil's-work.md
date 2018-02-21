@@ -1,4 +1,4 @@
-Neil Davis did a lot of work on ldp-service in the summer of 2017 as an IBM co-op. Here's the status of his work, and some direction on what might be done next to complete ldp-service.
+Neil Davis did a lot of work on ldp-service in the summer of 2016 as an IBM co-op. Here's the status of his work, and some direction on what might be done next to complete ldp-service.
 
 ## ldp-service
 
@@ -18,11 +18,18 @@ A simple file system storage of subject, predicate, object, no N-Triples was dev
 * uses request to make REST services calls to Jena
 * Does not use the Jena API to access the RDF results, converts to the original MongoDB triple representation and uses that internally.
 
-
 TODO:
-1. Abstract out the LDP storage services into an abstract implementation
-2. Then re-implement the three instantiations above using this abstract implementation
-3. Convert all the implementation to use rdflib.js as the internal representation of RDF for a richer way to access the RDF in memory
+
+[ ] Update to the latest rdflib.js and ensure the parse type XML-LITERAL is working correctly
+[ ] Abstract out the LDP storage services into an abstract implementation
+[ ] Then re-implement the three instantiations above using this abstract implementation
+[ ] Convert all the implementation to use rdflib.js as the internal representation of RDF for a richer way to access the RDF in memory
+
+## Update to the latest rdflib.js
+
+[rdflib.js](https://github.com/linkeddata/rdflib.js/) did not handle parseType=‘XMLLiteral’ properly. It currently sets the property to the DOM for the whole property (not just its content). It should set the property to the XML text in the property content, parsed and normalized (attributes sorted).
+
+See: [RDF/XML Literals not being parsed properly](https://github.com/linkeddata/rdflib.js/issues/75), this issue appears to be still opened but may have been fixed. Needs to be verified and possibly re-implemented.
 
 ## Abstract out the LDP storage services into an abstract implementation
 
@@ -59,4 +66,3 @@ So a Git repository per npm module makes pretty good sense.
 The organization on your local disk can be facilitated by using a folder such as LDP as the place you clone all the LDP related repositories.  Any git or GitHub repository can simply be moved into a different director on your machine without impacting the origin repository. GitHub desktop will not be able to find the repository after it is moved. ON Windows, simply click on the blue circle with the !, select Find It and then browse to the new directory. MacOS GitHub desktop seemed to automatically deal with the move.
 
 In the context of OSLC4JS, LDP general issues can be centralized in ldp-service. The other repositories can be used for issues specific to those packages.
-
